@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreLivreRequest;
 use App\Http\Resources\LivreResource;
 use App\Models\Livre;
+use App\Http\Requests\UpdateLivreRequest;
 
 class LivreController extends Controller
 {
@@ -35,5 +36,36 @@ class LivreController extends Controller
         return (new LivreResource($livre))
             ->response()
             ->setStatusCode(201);
+    }
+    public function update(UpdateLivreRequest $request, string $id)
+    {
+        $livre = Livre::find($id);
+
+        if (!$livre) {
+            return response()->json([
+                'message' => 'Livre introuvable.',
+            ], 404);
+        }
+
+        $livre->update($request->validated());
+
+        return new LivreResource($livre);
+    }
+
+    public function destroy(string $id)
+    {
+        $livre = Livre::find($id);
+
+        if (!$livre) {
+            return response()->json([
+                'message' => 'Livre introuvable.',
+            ], 404);
+        }
+
+        $livre->delete();
+
+        return response()->json([
+            'message' => 'Livre supprimé avec succès.',
+        ], 200);
     }
 }
