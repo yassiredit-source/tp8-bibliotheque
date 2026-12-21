@@ -18,7 +18,7 @@ return new class extends Migration
         $table->unsignedInteger('quantite');
         $table->timestamps();
     });}
-    /**
+    /**f
      * Reverse the migrations.
      */
     public function down(): void
